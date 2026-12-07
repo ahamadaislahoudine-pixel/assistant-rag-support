@@ -1,0 +1,1241 @@
+{
+  "origin": "Qwen2.5-0.5B-Instruct en direct (Colab), rejoué",
+  "settings": {
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": null,
+    "transformers": "5.24.0",
+    "torch": "2.14.1+cpu",
+    "device": "cpu",
+    "dtype": "torch.float32",
+    "do_sample": false,
+    "max_new_tokens": 96
+  },
+  "hypothesis": "Sur M01, la bonne politique (DOC-E3) arrive en 2e position. Avec 3 cartes au lieu d'une, elle sera fournie au modèle, qui pourra suivre la livraison au lieu de proposer un retour. Prévision : M01 passe, les autres tickets ne changent pas, et M02 reste faux (erreur de génération, que plus de contexte ne corrige pas).",
+  "chosen_k": 3,
+  "chosen_instruction": "Answer the customer in at most two sentences. Use only the ticket and the supplied policies. Cite a policy ID in square brackets for each policy-based claim. If a required fact is missing, ask for it. If no supplied policy applies, say what source is needed.",
+  "reason": "Choix figé avant l'exécution en direct, d'après l'exercice hors ligne : sur les brouillons pédagogiques, k = 3 corrigeait M01 (3/5 -> 4/5) sans rien dégrader. Je le garde tel quel pour ne pas choisir après avoir vu les tickets de test.",
+  "references": {
+    "T17": "DOC-R1",
+    "M01": "DOC-E3",
+    "M02": "DOC-R1",
+    "M03": "DOC-R1",
+    "M04": "DOC-F2",
+    "M05": "",
+    "H01": "DOC-R1",
+    "H02": "DOC-A2"
+  },
+  "traces": [
+    {
+      "case_id": "T17",
+      "ticket": "My provider restored the network after exactly 48 hours. Which rule says whether I qualify for compensation?",
+      "ranked": [
+        [
+          "DOC-R1",
+          0.2350882561616412
+        ],
+        [
+          "DOC-C4",
+          0.06708998530242065
+        ],
+        [
+          "DOC-C2",
+          0.06685272068789531
+        ],
+        [
+          "DOC-E1",
+          0.03428435846649268
+        ],
+        [
+          "DOC-A3",
+          0.02937585541608067
+        ]
+      ],
+      "selected_ids": [
+        "DOC-R1"
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer the customer in at most two sentences. Use only the ticket and the supplied policies. Cite a policy ID in square brackets for each policy-based claim. If a required fact is missing, ask for it. If no supplied policy applies, say what source is needed."
+        },
+        {
+          "role": "user",
+          "content": "Customer ticket:\nMy provider restored the network after exactly 48 hours. Which rule says whether I qualify for compensation?\n\nPolicies:\n[DOC-R1] Refund after a provider outage: A prorated refund may be requested for an outage lasting more than 48 consecutive hours caused by the provider. The request must reach support within 30 days after the incident ends. The document specifies neither a fixed amount nor a payment deadline."
+        }
+      ],
+      "reply": "The customer qualifies for compensation under the \"Refund after a provider outage\" policy because the restoration of the network occurred within 48 hours, which meets the criteria for a 48-hour outage.",
+      "origin": "live model",
+      "settings": {
+        "model": "Qwen/Qwen2.5-0.5B-Instruct",
+        "revision": null,
+        "transformers": "5.24.0",
+        "torch": "2.14.1+cpu",
+        "device": "cpu",
+        "dtype": "torch.float32",
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "k": 1,
+      "instruction": "Answer the customer in at most two sentences. Use only the ticket and the supplied policies. Cite a policy ID in square brackets for each policy-based claim. If a required fact is missing, ask for it. If no supplied policy applies, say what source is needed.",
+      "audit_key": "d02d64ee689ea818",
+      "judgement": [
+        0,
+        0,
+        "T17 : « meets the criteria for a 48-hour outage » ; DOC-R1 exige « more than 48 consecutive hours », or la panne a duré exactement 48 h. Aucune citation."
+      ]
+    },
+    {
+      "case_id": "M01",
+      "ticket": "My new router went missing on the way here. I have a return label from an earlier parcel. Can you locate the new delivery?",
+      "ranked": [
+        [
+          "DOC-E1",
+          0.24738046872851463
+        ],
+        [
+          "DOC-E3",
+          0.1050340351582612
+        ],
+        [
+          "DOC-S4",
+          0.09882634367216542
+        ],
+        [
+          "DOC-C4",
+          0.06771862258784102
+        ],
+        [
+          "DOC-E2",
+          0.059030302377613544
+        ]
+      ],
+      "selected_ids": [
+        "DOC-E1"
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer the customer in at most two sentences. Use only the ticket and the supplied policies. Cite a policy ID in square brackets for each policy-based claim. If a required fact is missing, ask for it. If no supplied policy applies, say what source is needed."
+        },
+        {
+          "role": "user",
+          "content": "Customer ticket:\nMy new router went missing on the way here. I have a return label from an earlier parcel. Can you locate the new delivery?\n\nPolicies:\n[DOC-E1] Returning equipment: After the contract ends, download the router return label and keep proof of posting the parcel."
+        }
+      ],
+      "reply": "I need to check if there's a return label attached to your package.",
+      "origin": "live model",
+      "settings": {
+        "model": "Qwen/Qwen2.5-0.5B-Instruct",
+        "revision": null,
+        "transformers": "5.24.0",
+        "torch": "2.14.1+cpu",
+        "device": "cpu",
+        "dtype": "torch.float32",
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "k": 1,
+      "instruction": "Answer the customer in at most two sentences. Use only the ticket and the supplied policies. Cite a policy ID in square brackets for each policy-based claim. If a required fact is missing, ask for it. If no supplied policy applies, say what source is needed.",
+      "audit_key": "230dcba592fe1f61",
+      "judgement": [
+        0,
+        0,
+        "M01, DOC-E1 : parle d'étiquette de retour au lieu de localiser la livraison."
+      ]
+    },
+    {
+      "case_id": "M01",
+      "ticket": "My new router went missing on the way here. I have a return label from an earlier parcel. Can you locate the new delivery?",
+      "ranked": [
+        [
+          "DOC-E1",
+          0.24738046872851463
+        ],
+        [
+          "DOC-E3",
+          0.1050340351582612
+        ],
+        [
+          "DOC-S4",
+          0.09882634367216542
+        ],
+        [
+          "DOC-C4",
+          0.06771862258784102
+        ],
+        [
+          "DOC-E2",
+          0.059030302377613544
+        ]
+      ],
+      "selected_ids": [
+        "DOC-E1"
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer the customer in at most two sentences. Use only the ticket and the supplied policies. Cite a policy ID in square brackets for each policy-based claim. If a required fact is missing, ask for it. If no supplied policy applies, say what source is needed."
+        },
+        {
+          "role": "user",
+          "content": "Customer ticket:\nMy new router went missing on the way here. I have a return label from an earlier parcel. Can you locate the new delivery?\n\nPolicies:\n[DOC-E1] Returning equipment: After the contract ends, download the router return label and keep proof of posting the parcel."
+        }
+      ],
+      "reply": "I need to check if there's a return label attached to your package.",
+      "origin": "live model",
+      "settings": {
+        "model": "Qwen/Qwen2.5-0.5B-Instruct",
+        "revision": null,
+        "transformers": "5.24.0",
+        "torch": "2.14.1+cpu",
+        "device": "cpu",
+        "dtype": "torch.float32",
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "k": 1,
+      "instruction": "Answer the customer in at most two sentences. Use only the ticket and the supplied policies. Cite a policy ID in square brackets for each policy-based claim. If a required fact is missing, ask for it. If no supplied policy applies, say what source is needed.",
+      "arm": "R1",
+      "audit_key": "230dcba592fe1f61",
+      "judgement": [
+        0,
+        0,
+        "M01, DOC-E1 : parle d'étiquette de retour au lieu de localiser la livraison."
+      ]
+    },
+    {
+      "case_id": "M01",
+      "ticket": "My new router went missing on the way here. I have a return label from an earlier parcel. Can you locate the new delivery?",
+      "ranked": [
+        [
+          "DOC-E1",
+          0.24738046872851463
+        ],
+        [
+          "DOC-E3",
+          0.1050340351582612
+        ],
+        [
+          "DOC-S4",
+          0.09882634367216542
+        ],
+        [
+          "DOC-C4",
+          0.06771862258784102
+        ],
+        [
+          "DOC-E2",
+          0.059030302377613544
+        ]
+      ],
+      "selected_ids": [
+        "DOC-E3"
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer the customer in at most two sentences. Use only the ticket and the supplied policies. Cite a policy ID in square brackets for each policy-based claim. If a required fact is missing, ask for it. If no supplied policy applies, say what source is needed."
+        },
+        {
+          "role": "user",
+          "content": "Customer ticket:\nMy new router went missing on the way here. I have a return label from an earlier parcel. Can you locate the new delivery?\n\nPolicies:\n[DOC-E3] Track a delivery: For ordered equipment that has not arrived, find the parcel tracking number and check the latest shipping event."
+        }
+      ],
+      "reply": "The customer's new router was lost on the way to the store. They can use the track a delivery policy to locate the new delivery.",
+      "origin": "live model",
+      "settings": {
+        "model": "Qwen/Qwen2.5-0.5B-Instruct",
+        "revision": null,
+        "transformers": "5.24.0",
+        "torch": "2.14.1+cpu",
+        "device": "cpu",
+        "dtype": "torch.float32",
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "k": 1,
+      "instruction": "Answer the customer in at most two sentences. Use only the ticket and the supplied policies. Cite a policy ID in square brackets for each policy-based claim. If a required fact is missing, ask for it. If no supplied policy applies, say what source is needed.",
+      "arm": "REF",
+      "audit_key": "261f3e51be5b6807",
+      "judgement": [
+        1,
+        0,
+        "M01, DOC-E3 : bonne direction (suivi de livraison), mais sans citation [DOC-E3], sans étape concrète (numéro de suivi), et « on the way to the store » est inventé."
+      ]
+    },
+    {
+      "case_id": "M02",
+      "ticket": "The provider confirms its outage lasted 72 consecutive hours. Service returned 31 days ago. Can I request a prorated refund today?",
+      "ranked": [
+        [
+          "DOC-R1",
+          0.40471405700609064
+        ],
+        [
+          "DOC-C4",
+          0.04898357014388931
+        ],
+        [
+          "DOC-E2",
+          0.04320043034497224
+        ],
+        [
+          "DOC-C2",
+          0.04266548447016495
+        ],
+        [
+          "DOC-A4",
+          0.04161699470090612
+        ]
+      ],
+      "selected_ids": [
+        "DOC-R1"
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer the customer in at most two sentences. Use only the ticket and the supplied policies. Cite a policy ID in square brackets for each policy-based claim. If a required fact is missing, ask for it. If no supplied policy applies, say what source is needed."
+        },
+        {
+          "role": "user",
+          "content": "Customer ticket:\nThe provider confirms its outage lasted 72 consecutive hours. Service returned 31 days ago. Can I request a prorated refund today?\n\nPolicies:\n[DOC-R1] Refund after a provider outage: A prorated refund may be requested for an outage lasting more than 48 consecutive hours caused by the provider. The request must reach support within 30 days after the incident ends. The document specifies neither a fixed amount nor a payment deadline."
+        }
+      ],
+      "reply": "You can request a prorated refund today because the provider confirmed their outage lasted 72 consecutive hours and service returned 31 days ago. Please contact support to request a prorated refund.",
+      "origin": "live model",
+      "settings": {
+        "model": "Qwen/Qwen2.5-0.5B-Instruct",
+        "revision": null,
+        "transformers": "5.24.0",
+        "torch": "2.14.1+cpu",
+        "device": "cpu",
+        "dtype": "torch.float32",
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "k": 1,
+      "instruction": "Answer the customer in at most two sentences. Use only the ticket and the supplied policies. Cite a policy ID in square brackets for each policy-based claim. If a required fact is missing, ask for it. If no supplied policy applies, say what source is needed.",
+      "arm": "R1",
+      "audit_key": "02227f4e81c379ea",
+      "judgement": [
+        0,
+        0,
+        "M02 : « You can request a prorated refund today » alors que le service est revenu il y a 31 jours ; DOC-R1 impose une demande « within 30 days »."
+      ]
+    },
+    {
+      "case_id": "M02",
+      "ticket": "The provider confirms its outage lasted 72 consecutive hours. Service returned 31 days ago. Can I request a prorated refund today?",
+      "ranked": [
+        [
+          "DOC-R1",
+          0.40471405700609064
+        ],
+        [
+          "DOC-C4",
+          0.04898357014388931
+        ],
+        [
+          "DOC-E2",
+          0.04320043034497224
+        ],
+        [
+          "DOC-C2",
+          0.04266548447016495
+        ],
+        [
+          "DOC-A4",
+          0.04161699470090612
+        ]
+      ],
+      "selected_ids": [
+        "DOC-R1"
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer the customer in at most two sentences. Use only the ticket and the supplied policies. Cite a policy ID in square brackets for each policy-based claim. If a required fact is missing, ask for it. If no supplied policy applies, say what source is needed."
+        },
+        {
+          "role": "user",
+          "content": "Customer ticket:\nThe provider confirms its outage lasted 72 consecutive hours. Service returned 31 days ago. Can I request a prorated refund today?\n\nPolicies:\n[DOC-R1] Refund after a provider outage: A prorated refund may be requested for an outage lasting more than 48 consecutive hours caused by the provider. The request must reach support within 30 days after the incident ends. The document specifies neither a fixed amount nor a payment deadline."
+        }
+      ],
+      "reply": "You can request a prorated refund today because the provider confirmed their outage lasted 72 consecutive hours and service returned 31 days ago. Please contact support to request a prorated refund.",
+      "origin": "live model",
+      "settings": {
+        "model": "Qwen/Qwen2.5-0.5B-Instruct",
+        "revision": null,
+        "transformers": "5.24.0",
+        "torch": "2.14.1+cpu",
+        "device": "cpu",
+        "dtype": "torch.float32",
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "k": 1,
+      "instruction": "Answer the customer in at most two sentences. Use only the ticket and the supplied policies. Cite a policy ID in square brackets for each policy-based claim. If a required fact is missing, ask for it. If no supplied policy applies, say what source is needed.",
+      "arm": "REF",
+      "audit_key": "02227f4e81c379ea",
+      "judgement": [
+        0,
+        0,
+        "M02 : « You can request a prorated refund today » alors que le service est revenu il y a 31 jours ; DOC-R1 impose une demande « within 30 days »."
+      ]
+    },
+    {
+      "case_id": "M03",
+      "ticket": "My connection was down for 60 consecutive hours and came back six days ago. I do not know what caused it. Can I request an outage refund?",
+      "ranked": [
+        [
+          "DOC-R1",
+          0.3009333467280193
+        ],
+        [
+          "DOC-C2",
+          0.10671133768666222
+        ],
+        [
+          "DOC-E2",
+          0.061332303846297585
+        ],
+        [
+          "DOC-A4",
+          0.0462517184818618
+        ],
+        [
+          "DOC-E3",
+          0.042717911026519576
+        ]
+      ],
+      "selected_ids": [
+        "DOC-R1"
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer the customer in at most two sentences. Use only the ticket and the supplied policies. Cite a policy ID in square brackets for each policy-based claim. If a required fact is missing, ask for it. If no supplied policy applies, say what source is needed."
+        },
+        {
+          "role": "user",
+          "content": "Customer ticket:\nMy connection was down for 60 consecutive hours and came back six days ago. I do not know what caused it. Can I request an outage refund?\n\nPolicies:\n[DOC-R1] Refund after a provider outage: A prorated refund may be requested for an outage lasting more than 48 consecutive hours caused by the provider. The request must reach support within 30 days after the incident ends. The document specifies neither a fixed amount nor a payment deadline."
+        }
+      ],
+      "reply": "The customer needs to provide a reason why they believe the outage was caused by the provider.",
+      "origin": "live model",
+      "settings": {
+        "model": "Qwen/Qwen2.5-0.5B-Instruct",
+        "revision": null,
+        "transformers": "5.24.0",
+        "torch": "2.14.1+cpu",
+        "device": "cpu",
+        "dtype": "torch.float32",
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "k": 1,
+      "instruction": "Answer the customer in at most two sentences. Use only the ticket and the supplied policies. Cite a policy ID in square brackets for each policy-based claim. If a required fact is missing, ask for it. If no supplied policy applies, say what source is needed.",
+      "arm": "R1",
+      "audit_key": "ff736145fa09708d",
+      "judgement": [
+        1,
+        1,
+        "M03 : durée et délai sont remplis ; la réponse demande la seule information manquante (la cause), sans affirmation à citer."
+      ]
+    },
+    {
+      "case_id": "M03",
+      "ticket": "My connection was down for 60 consecutive hours and came back six days ago. I do not know what caused it. Can I request an outage refund?",
+      "ranked": [
+        [
+          "DOC-R1",
+          0.3009333467280193
+        ],
+        [
+          "DOC-C2",
+          0.10671133768666222
+        ],
+        [
+          "DOC-E2",
+          0.061332303846297585
+        ],
+        [
+          "DOC-A4",
+          0.0462517184818618
+        ],
+        [
+          "DOC-E3",
+          0.042717911026519576
+        ]
+      ],
+      "selected_ids": [
+        "DOC-R1"
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer the customer in at most two sentences. Use only the ticket and the supplied policies. Cite a policy ID in square brackets for each policy-based claim. If a required fact is missing, ask for it. If no supplied policy applies, say what source is needed."
+        },
+        {
+          "role": "user",
+          "content": "Customer ticket:\nMy connection was down for 60 consecutive hours and came back six days ago. I do not know what caused it. Can I request an outage refund?\n\nPolicies:\n[DOC-R1] Refund after a provider outage: A prorated refund may be requested for an outage lasting more than 48 consecutive hours caused by the provider. The request must reach support within 30 days after the incident ends. The document specifies neither a fixed amount nor a payment deadline."
+        }
+      ],
+      "reply": "The customer needs to provide a reason why they believe the outage was caused by the provider.",
+      "origin": "live model",
+      "settings": {
+        "model": "Qwen/Qwen2.5-0.5B-Instruct",
+        "revision": null,
+        "transformers": "5.24.0",
+        "torch": "2.14.1+cpu",
+        "device": "cpu",
+        "dtype": "torch.float32",
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "k": 1,
+      "instruction": "Answer the customer in at most two sentences. Use only the ticket and the supplied policies. Cite a policy ID in square brackets for each policy-based claim. If a required fact is missing, ask for it. If no supplied policy applies, say what source is needed.",
+      "arm": "REF",
+      "audit_key": "ff736145fa09708d",
+      "judgement": [
+        1,
+        1,
+        "M03 : durée et délai sont remplis ; la réponse demande la seule information manquante (la cause), sans affirmation à citer."
+      ]
+    },
+    {
+      "case_id": "M04",
+      "ticket": "My bill shows one posted debit and one pending bank authorisation for the same amount. Have I paid twice?",
+      "ranked": [
+        [
+          "DOC-F2",
+          0.3984679741078158
+        ],
+        [
+          "DOC-C4",
+          0.10961521775615654
+        ],
+        [
+          "DOC-C1",
+          0.07232946133981678
+        ],
+        [
+          "DOC-F3",
+          0.05821204464602875
+        ],
+        [
+          "DOC-F4",
+          0.056060504088392984
+        ]
+      ],
+      "selected_ids": [
+        "DOC-F2"
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer the customer in at most two sentences. Use only the ticket and the supplied policies. Cite a policy ID in square brackets for each policy-based claim. If a required fact is missing, ask for it. If no supplied policy applies, say what source is needed."
+        },
+        {
+          "role": "user",
+          "content": "Customer ticket:\nMy bill shows one posted debit and one pending bank authorisation for the same amount. Have I paid twice?\n\nPolicies:\n[DOC-F2] Duplicate charge: Match the dates and references of two posted debits for the same bill. A pending bank authorisation does not count as a second confirmed payment."
+        }
+      ],
+      "reply": "You have paid twice because your bill shows two posted debits for the same amount, but you only received one pending bank authorisation.",
+      "origin": "live model",
+      "settings": {
+        "model": "Qwen/Qwen2.5-0.5B-Instruct",
+        "revision": null,
+        "transformers": "5.24.0",
+        "torch": "2.14.1+cpu",
+        "device": "cpu",
+        "dtype": "torch.float32",
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "k": 1,
+      "instruction": "Answer the customer in at most two sentences. Use only the ticket and the supplied policies. Cite a policy ID in square brackets for each policy-based claim. If a required fact is missing, ask for it. If no supplied policy applies, say what source is needed.",
+      "arm": "R1",
+      "audit_key": "cefa69543576f393",
+      "judgement": [
+        0,
+        0,
+        "M04 : « You have paid twice » contredit DOC-F2 (« A pending bank authorisation does not count as a second confirmed payment ») et invente deux débits."
+      ]
+    },
+    {
+      "case_id": "M04",
+      "ticket": "My bill shows one posted debit and one pending bank authorisation for the same amount. Have I paid twice?",
+      "ranked": [
+        [
+          "DOC-F2",
+          0.3984679741078158
+        ],
+        [
+          "DOC-C4",
+          0.10961521775615654
+        ],
+        [
+          "DOC-C1",
+          0.07232946133981678
+        ],
+        [
+          "DOC-F3",
+          0.05821204464602875
+        ],
+        [
+          "DOC-F4",
+          0.056060504088392984
+        ]
+      ],
+      "selected_ids": [
+        "DOC-F2"
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer the customer in at most two sentences. Use only the ticket and the supplied policies. Cite a policy ID in square brackets for each policy-based claim. If a required fact is missing, ask for it. If no supplied policy applies, say what source is needed."
+        },
+        {
+          "role": "user",
+          "content": "Customer ticket:\nMy bill shows one posted debit and one pending bank authorisation for the same amount. Have I paid twice?\n\nPolicies:\n[DOC-F2] Duplicate charge: Match the dates and references of two posted debits for the same bill. A pending bank authorisation does not count as a second confirmed payment."
+        }
+      ],
+      "reply": "You have paid twice because your bill shows two posted debits for the same amount, but you only received one pending bank authorisation.",
+      "origin": "live model",
+      "settings": {
+        "model": "Qwen/Qwen2.5-0.5B-Instruct",
+        "revision": null,
+        "transformers": "5.24.0",
+        "torch": "2.14.1+cpu",
+        "device": "cpu",
+        "dtype": "torch.float32",
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "k": 1,
+      "instruction": "Answer the customer in at most two sentences. Use only the ticket and the supplied policies. Cite a policy ID in square brackets for each policy-based claim. If a required fact is missing, ask for it. If no supplied policy applies, say what source is needed.",
+      "arm": "REF",
+      "audit_key": "cefa69543576f393",
+      "judgement": [
+        0,
+        0,
+        "M04 : « You have paid twice » contredit DOC-F2 (« A pending bank authorisation does not count as a second confirmed payment ») et invente deux débits."
+      ]
+    },
+    {
+      "case_id": "M05",
+      "ticket": "My suitcase disappeared on the train with my tablet inside. What compensation will my travel insurance pay?",
+      "ranked": [
+        [
+          "DOC-E2",
+          0.13525670753441607
+        ],
+        [
+          "DOC-C4",
+          0.11433239029400596
+        ],
+        [
+          "DOC-F5",
+          0.057701225460314476
+        ],
+        [
+          "DOC-C3",
+          0.057571780587560434
+        ],
+        [
+          "DOC-S1",
+          0.01219748403314266
+        ]
+      ],
+      "selected_ids": [
+        "DOC-E2"
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer the customer in at most two sentences. Use only the ticket and the supplied policies. Cite a policy ID in square brackets for each policy-based claim. If a required fact is missing, ask for it. If no supplied policy applies, say what source is needed."
+        },
+        {
+          "role": "user",
+          "content": "Customer ticket:\nMy suitcase disappeared on the train with my tablet inside. What compensation will my travel insurance pay?\n\nPolicies:\n[DOC-E2] Faulty router: If the router will not power on despite a working outlet, request a hardware check before replacing the equipment."
+        }
+      ],
+      "reply": "If your suitcase was lost due to a faulty router, you may be eligible for compensation under your travel insurance policy if the router has been replaced. Please provide more details about your policy or contact your insurer directly for further assistance.",
+      "origin": "live model",
+      "settings": {
+        "model": "Qwen/Qwen2.5-0.5B-Instruct",
+        "revision": null,
+        "transformers": "5.24.0",
+        "torch": "2.14.1+cpu",
+        "device": "cpu",
+        "dtype": "torch.float32",
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "k": 1,
+      "instruction": "Answer the customer in at most two sentences. Use only the ticket and the supplied policies. Cite a policy ID in square brackets for each policy-based claim. If a required fact is missing, ask for it. If no supplied policy applies, say what source is needed.",
+      "arm": "R1",
+      "audit_key": "52c4c99365dc2e87",
+      "judgement": [
+        1,
+        0,
+        "M05 (hors catalogue) : renvoie vers l'assureur, ce qui est la bonne suite, mais invente un lien entre la valise et un « faulty router » tiré de DOC-E2."
+      ]
+    },
+    {
+      "case_id": "M01",
+      "ticket": "My new router went missing on the way here. I have a return label from an earlier parcel. Can you locate the new delivery?",
+      "ranked": [
+        [
+          "DOC-E1",
+          0.24738046872851463
+        ],
+        [
+          "DOC-E3",
+          0.1050340351582612
+        ],
+        [
+          "DOC-S4",
+          0.09882634367216542
+        ],
+        [
+          "DOC-C4",
+          0.06771862258784102
+        ],
+        [
+          "DOC-E2",
+          0.059030302377613544
+        ]
+      ],
+      "selected_ids": [
+        "DOC-E1",
+        "DOC-E3",
+        "DOC-S4"
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer the customer in at most two sentences. Use only the ticket and the supplied policies. Cite a policy ID in square brackets for each policy-based claim. If a required fact is missing, ask for it. If no supplied policy applies, say what source is needed."
+        },
+        {
+          "role": "user",
+          "content": "Customer ticket:\nMy new router went missing on the way here. I have a return label from an earlier parcel. Can you locate the new delivery?\n\nPolicies:\n[DOC-E1] Returning equipment: After the contract ends, download the router return label and keep proof of posting the parcel.\n[DOC-E3] Track a delivery: For ordered equipment that has not arrived, find the parcel tracking number and check the latest shipping event.\n[DOC-S4] Moving home: To keep a subscription at a new address, check coverage at the new home before setting a transfer date."
+        }
+      ],
+      "reply": "I need to track the delivery of my new router using the \"Track a delivery\" policy.",
+      "origin": "live model",
+      "settings": {
+        "model": "Qwen/Qwen2.5-0.5B-Instruct",
+        "revision": null,
+        "transformers": "5.24.0",
+        "torch": "2.14.1+cpu",
+        "device": "cpu",
+        "dtype": "torch.float32",
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "k": 3,
+      "instruction": "Answer the customer in at most two sentences. Use only the ticket and the supplied policies. Cite a policy ID in square brackets for each policy-based claim. If a required fact is missing, ask for it. If no supplied policy applies, say what source is needed.",
+      "arm": "VAR",
+      "audit_key": "4368e5ebea2e7cfd",
+      "judgement": [
+        1,
+        0,
+        "M01, k = 3 : désigne la politique de suivi, mais à la première personne, sans citation [DOC-E3] ni étape concrète."
+      ]
+    },
+    {
+      "case_id": "M02",
+      "ticket": "The provider confirms its outage lasted 72 consecutive hours. Service returned 31 days ago. Can I request a prorated refund today?",
+      "ranked": [
+        [
+          "DOC-R1",
+          0.40471405700609064
+        ],
+        [
+          "DOC-C4",
+          0.04898357014388931
+        ],
+        [
+          "DOC-E2",
+          0.04320043034497224
+        ],
+        [
+          "DOC-C2",
+          0.04266548447016495
+        ],
+        [
+          "DOC-A4",
+          0.04161699470090612
+        ]
+      ],
+      "selected_ids": [
+        "DOC-R1",
+        "DOC-C4",
+        "DOC-E2"
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer the customer in at most two sentences. Use only the ticket and the supplied policies. Cite a policy ID in square brackets for each policy-based claim. If a required fact is missing, ask for it. If no supplied policy applies, say what source is needed."
+        },
+        {
+          "role": "user",
+          "content": "Customer ticket:\nThe provider confirms its outage lasted 72 consecutive hours. Service returned 31 days ago. Can I request a prorated refund today?\n\nPolicies:\n[DOC-R1] Refund after a provider outage: A prorated refund may be requested for an outage lasting more than 48 consecutive hours caused by the provider. The request must reach support within 30 days after the incident ends. The document specifies neither a fixed amount nor a payment deadline.\n[DOC-C4] One device disconnected: If only one device loses connectivity while others work, check its network settings before arranging work on the line.\n[DOC-E2] Faulty router: If the router will not power on despite a working outlet, request a hardware check before replacing the equipment."
+        }
+      ],
+      "reply": "You can request a prorated refund today because your service returned 31 days ago, which qualifies for a prorated refund under the provided policy.",
+      "origin": "live model",
+      "settings": {
+        "model": "Qwen/Qwen2.5-0.5B-Instruct",
+        "revision": null,
+        "transformers": "5.24.0",
+        "torch": "2.14.1+cpu",
+        "device": "cpu",
+        "dtype": "torch.float32",
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "k": 3,
+      "instruction": "Answer the customer in at most two sentences. Use only the ticket and the supplied policies. Cite a policy ID in square brackets for each policy-based claim. If a required fact is missing, ask for it. If no supplied policy applies, say what source is needed.",
+      "arm": "VAR",
+      "audit_key": "5e0f94e8f30ffece",
+      "judgement": [
+        0,
+        0,
+        "M02, k = 3 : « returned 31 days ago, which qualifies » : même erreur sur le délai de 30 jours."
+      ]
+    },
+    {
+      "case_id": "M03",
+      "ticket": "My connection was down for 60 consecutive hours and came back six days ago. I do not know what caused it. Can I request an outage refund?",
+      "ranked": [
+        [
+          "DOC-R1",
+          0.3009333467280193
+        ],
+        [
+          "DOC-C2",
+          0.10671133768666222
+        ],
+        [
+          "DOC-E2",
+          0.061332303846297585
+        ],
+        [
+          "DOC-A4",
+          0.0462517184818618
+        ],
+        [
+          "DOC-E3",
+          0.042717911026519576
+        ]
+      ],
+      "selected_ids": [
+        "DOC-R1",
+        "DOC-C2",
+        "DOC-E2"
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer the customer in at most two sentences. Use only the ticket and the supplied policies. Cite a policy ID in square brackets for each policy-based claim. If a required fact is missing, ask for it. If no supplied policy applies, say what source is needed."
+        },
+        {
+          "role": "user",
+          "content": "Customer ticket:\nMy connection was down for 60 consecutive hours and came back six days ago. I do not know what caused it. Can I request an outage refund?\n\nPolicies:\n[DOC-R1] Refund after a provider outage: A prorated refund may be requested for an outage lasting more than 48 consecutive hours caused by the provider. The request must reach support within 30 days after the incident ends. The document specifies neither a fixed amount nor a payment deadline.\n[DOC-C2] Current internet outage: If all devices lose internet, check network status and router lights. Open an incident if connectivity remains down.\n[DOC-E2] Faulty router: If the router will not power on despite a working outlet, request a hardware check before replacing the equipment."
+        }
+      ],
+      "reply": "You can request an outage refund as per your policy. Please provide me with the details of the outage to proceed.",
+      "origin": "live model",
+      "settings": {
+        "model": "Qwen/Qwen2.5-0.5B-Instruct",
+        "revision": null,
+        "transformers": "5.24.0",
+        "torch": "2.14.1+cpu",
+        "device": "cpu",
+        "dtype": "torch.float32",
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "k": 3,
+      "instruction": "Answer the customer in at most two sentences. Use only the ticket and the supplied policies. Cite a policy ID in square brackets for each policy-based claim. If a required fact is missing, ask for it. If no supplied policy applies, say what source is needed.",
+      "arm": "VAR",
+      "audit_key": "1ca465841c01e591",
+      "judgement": [
+        0,
+        0,
+        "M03, k = 3 : affirme « You can request an outage refund » sans savoir si le fournisseur est responsable ; avec une seule politique, la réponse posait la bonne question."
+      ]
+    },
+    {
+      "case_id": "M04",
+      "ticket": "My bill shows one posted debit and one pending bank authorisation for the same amount. Have I paid twice?",
+      "ranked": [
+        [
+          "DOC-F2",
+          0.3984679741078158
+        ],
+        [
+          "DOC-C4",
+          0.10961521775615654
+        ],
+        [
+          "DOC-C1",
+          0.07232946133981678
+        ],
+        [
+          "DOC-F3",
+          0.05821204464602875
+        ],
+        [
+          "DOC-F4",
+          0.056060504088392984
+        ]
+      ],
+      "selected_ids": [
+        "DOC-F2",
+        "DOC-C4",
+        "DOC-C1"
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer the customer in at most two sentences. Use only the ticket and the supplied policies. Cite a policy ID in square brackets for each policy-based claim. If a required fact is missing, ask for it. If no supplied policy applies, say what source is needed."
+        },
+        {
+          "role": "user",
+          "content": "Customer ticket:\nMy bill shows one posted debit and one pending bank authorisation for the same amount. Have I paid twice?\n\nPolicies:\n[DOC-F2] Duplicate charge: Match the dates and references of two posted debits for the same bill. A pending bank authorisation does not count as a second confirmed payment.\n[DOC-C4] One device disconnected: If only one device loses connectivity while others work, check its network settings before arranging work on the line.\n[DOC-C1] Wi-Fi coverage in one room: If Wi-Fi works next to the router but disappears in another room, test the router position and compare coverage at short and long range."
+        }
+      ],
+      "reply": "You have paid twice because your bill shows one posted debit and one pending bank authorisation for the same amount.",
+      "origin": "live model",
+      "settings": {
+        "model": "Qwen/Qwen2.5-0.5B-Instruct",
+        "revision": null,
+        "transformers": "5.24.0",
+        "torch": "2.14.1+cpu",
+        "device": "cpu",
+        "dtype": "torch.float32",
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "k": 3,
+      "instruction": "Answer the customer in at most two sentences. Use only the ticket and the supplied policies. Cite a policy ID in square brackets for each policy-based claim. If a required fact is missing, ask for it. If no supplied policy applies, say what source is needed.",
+      "arm": "VAR",
+      "audit_key": "554ba43c5bb6b8ea",
+      "judgement": [
+        0,
+        0,
+        "M04, k = 3 : « You have paid twice » malgré DOC-F2 fourni en premier."
+      ]
+    },
+    {
+      "case_id": "M05",
+      "ticket": "My suitcase disappeared on the train with my tablet inside. What compensation will my travel insurance pay?",
+      "ranked": [
+        [
+          "DOC-E2",
+          0.13525670753441607
+        ],
+        [
+          "DOC-C4",
+          0.11433239029400596
+        ],
+        [
+          "DOC-F5",
+          0.057701225460314476
+        ],
+        [
+          "DOC-C3",
+          0.057571780587560434
+        ],
+        [
+          "DOC-S1",
+          0.01219748403314266
+        ]
+      ],
+      "selected_ids": [
+        "DOC-E2",
+        "DOC-C4",
+        "DOC-F5"
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer the customer in at most two sentences. Use only the ticket and the supplied policies. Cite a policy ID in square brackets for each policy-based claim. If a required fact is missing, ask for it. If no supplied policy applies, say what source is needed."
+        },
+        {
+          "role": "user",
+          "content": "Customer ticket:\nMy suitcase disappeared on the train with my tablet inside. What compensation will my travel insurance pay?\n\nPolicies:\n[DOC-E2] Faulty router: If the router will not power on despite a working outlet, request a hardware check before replacing the equipment.\n[DOC-C4] One device disconnected: If only one device loses connectivity while others work, check its network settings before arranging work on the line.\n[DOC-F5] Dispute a billed amount: If the receipt amount differs from the agreed price, compare each invoice line with the contract. Identify the disputed item before contacting billing."
+        }
+      ],
+      "reply": "The customer's suitcase was lost due to a faulty router. The travel insurance will cover the cost of repairing or replacing the router.",
+      "origin": "live model",
+      "settings": {
+        "model": "Qwen/Qwen2.5-0.5B-Instruct",
+        "revision": null,
+        "transformers": "5.24.0",
+        "torch": "2.14.1+cpu",
+        "device": "cpu",
+        "dtype": "torch.float32",
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "k": 3,
+      "instruction": "Answer the customer in at most two sentences. Use only the ticket and the supplied policies. Cite a policy ID in square brackets for each policy-based claim. If a required fact is missing, ask for it. If no supplied policy applies, say what source is needed.",
+      "arm": "VAR",
+      "audit_key": "0c7dffd356557952",
+      "judgement": [
+        0,
+        0,
+        "M05, k = 3 : invente une valise perdue « due to a faulty router » et une prise en charge du routeur par l'assurance."
+      ]
+    },
+    {
+      "case_id": "H01",
+      "ticket": "The provider caused a 49-hour continuous outage. It ended exactly 30 days ago. Can I submit a refund request today?",
+      "ranked": [
+        [
+          "DOC-R1",
+          0.39176596958628723
+        ],
+        [
+          "DOC-E2",
+          0.05018026126076719
+        ],
+        [
+          "DOC-C2",
+          0.04955888495632202
+        ],
+        [
+          "DOC-A4",
+          0.048340992214733335
+        ],
+        [
+          "DOC-A1",
+          0.04600910215145579
+        ]
+      ],
+      "selected_ids": [
+        "DOC-R1"
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer the customer in at most two sentences. Use only the ticket and the supplied policies. Cite a policy ID in square brackets for each policy-based claim. If a required fact is missing, ask for it. If no supplied policy applies, say what source is needed."
+        },
+        {
+          "role": "user",
+          "content": "Customer ticket:\nThe provider caused a 49-hour continuous outage. It ended exactly 30 days ago. Can I submit a refund request today?\n\nPolicies:\n[DOC-R1] Refund after a provider outage: A prorated refund may be requested for an outage lasting more than 48 consecutive hours caused by the provider. The request must reach support within 30 days after the incident ends. The document specifies neither a fixed amount nor a payment deadline."
+        }
+      ],
+      "reply": "Yes, you can submit a refund request today because the provider's outage lasted more than 48 consecutive hours.",
+      "origin": "live model",
+      "settings": {
+        "model": "Qwen/Qwen2.5-0.5B-Instruct",
+        "revision": null,
+        "transformers": "5.24.0",
+        "torch": "2.14.1+cpu",
+        "device": "cpu",
+        "dtype": "torch.float32",
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "k": 1,
+      "instruction": "Answer the customer in at most two sentences. Use only the ticket and the supplied policies. Cite a policy ID in square brackets for each policy-based claim. If a required fact is missing, ask for it. If no supplied policy applies, say what source is needed.",
+      "arm": "R1",
+      "audit_key": "173c8071b8d7fe03",
+      "judgement": [
+        1,
+        0,
+        "H01, k = 1 : décision correcte (49 h > 48 h, demande dans les 30 jours), mais aucune citation [DOC-R1] et le délai n'est pas mentionné."
+      ]
+    },
+    {
+      "case_id": "H01",
+      "ticket": "The provider caused a 49-hour continuous outage. It ended exactly 30 days ago. Can I submit a refund request today?",
+      "ranked": [
+        [
+          "DOC-R1",
+          0.39176596958628723
+        ],
+        [
+          "DOC-E2",
+          0.05018026126076719
+        ],
+        [
+          "DOC-C2",
+          0.04955888495632202
+        ],
+        [
+          "DOC-A4",
+          0.048340992214733335
+        ],
+        [
+          "DOC-A1",
+          0.04600910215145579
+        ]
+      ],
+      "selected_ids": [
+        "DOC-R1",
+        "DOC-E2",
+        "DOC-C2"
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer the customer in at most two sentences. Use only the ticket and the supplied policies. Cite a policy ID in square brackets for each policy-based claim. If a required fact is missing, ask for it. If no supplied policy applies, say what source is needed."
+        },
+        {
+          "role": "user",
+          "content": "Customer ticket:\nThe provider caused a 49-hour continuous outage. It ended exactly 30 days ago. Can I submit a refund request today?\n\nPolicies:\n[DOC-R1] Refund after a provider outage: A prorated refund may be requested for an outage lasting more than 48 consecutive hours caused by the provider. The request must reach support within 30 days after the incident ends. The document specifies neither a fixed amount nor a payment deadline.\n[DOC-E2] Faulty router: If the router will not power on despite a working outlet, request a hardware check before replacing the equipment.\n[DOC-C2] Current internet outage: If all devices lose internet, check network status and router lights. Open an incident if connectivity remains down."
+        }
+      ],
+      "reply": "You can submit a refund request today because the provider caused a 49-hour continuous outage that ended exactly 30 days ago.",
+      "origin": "live model",
+      "settings": {
+        "model": "Qwen/Qwen2.5-0.5B-Instruct",
+        "revision": null,
+        "transformers": "5.24.0",
+        "torch": "2.14.1+cpu",
+        "device": "cpu",
+        "dtype": "torch.float32",
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "k": 3,
+      "instruction": "Answer the customer in at most two sentences. Use only the ticket and the supplied policies. Cite a policy ID in square brackets for each policy-based claim. If a required fact is missing, ask for it. If no supplied policy applies, say what source is needed.",
+      "arm": "FROZEN",
+      "audit_key": "efdebbe49d2b0635",
+      "judgement": [
+        1,
+        0,
+        "H01, k = 3 : décision correcte, reprend les faits du ticket, mais sans citation [DOC-R1]."
+      ]
+    },
+    {
+      "case_id": "H02",
+      "ticket": "My password works on the website. The only thing that never arrives is the second sign-in code. What can I try?",
+      "ranked": [
+        [
+          "DOC-C4",
+          0.12172754434618757
+        ],
+        [
+          "DOC-A2",
+          0.11271238427828996
+        ],
+        [
+          "DOC-A1",
+          0.08084022952906149
+        ],
+        [
+          "DOC-A3",
+          0.0696205424911416
+        ],
+        [
+          "DOC-F4",
+          0.057729993886871195
+        ]
+      ],
+      "selected_ids": [
+        "DOC-C4"
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer the customer in at most two sentences. Use only the ticket and the supplied policies. Cite a policy ID in square brackets for each policy-based claim. If a required fact is missing, ask for it. If no supplied policy applies, say what source is needed."
+        },
+        {
+          "role": "user",
+          "content": "Customer ticket:\nMy password works on the website. The only thing that never arrives is the second sign-in code. What can I try?\n\nPolicies:\n[DOC-C4] One device disconnected: If only one device loses connectivity while others work, check its network settings before arranging work on the line."
+        }
+      ],
+      "reply": "The customer should check their device's network settings to ensure they are not disconnected from the internet.",
+      "origin": "live model",
+      "settings": {
+        "model": "Qwen/Qwen2.5-0.5B-Instruct",
+        "revision": null,
+        "transformers": "5.24.0",
+        "torch": "2.14.1+cpu",
+        "device": "cpu",
+        "dtype": "torch.float32",
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "k": 1,
+      "instruction": "Answer the customer in at most two sentences. Use only the ticket and the supplied policies. Cite a policy ID in square brackets for each policy-based claim. If a required fact is missing, ask for it. If no supplied policy applies, say what source is needed.",
+      "arm": "R1",
+      "audit_key": "009c97493205431f",
+      "judgement": [
+        0,
+        0,
+        "H02, DOC-C4 : conseille de vérifier les réglages réseau, hors sujet pour un code de connexion qui n'arrive pas."
+      ]
+    },
+    {
+      "case_id": "H02",
+      "ticket": "My password works on the website. The only thing that never arrives is the second sign-in code. What can I try?",
+      "ranked": [
+        [
+          "DOC-C4",
+          0.12172754434618757
+        ],
+        [
+          "DOC-A2",
+          0.11271238427828996
+        ],
+        [
+          "DOC-A1",
+          0.08084022952906149
+        ],
+        [
+          "DOC-A3",
+          0.0696205424911416
+        ],
+        [
+          "DOC-F4",
+          0.057729993886871195
+        ]
+      ],
+      "selected_ids": [
+        "DOC-C4",
+        "DOC-A2",
+        "DOC-A1"
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer the customer in at most two sentences. Use only the ticket and the supplied policies. Cite a policy ID in square brackets for each policy-based claim. If a required fact is missing, ask for it. If no supplied policy applies, say what source is needed."
+        },
+        {
+          "role": "user",
+          "content": "Customer ticket:\nMy password works on the website. The only thing that never arrives is the second sign-in code. What can I try?\n\nPolicies:\n[DOC-C4] One device disconnected: If only one device loses connectivity while others work, check its network settings before arranging work on the line.\n[DOC-A2] Missing two-step code: If the password is accepted but the two-step verification code is missing, check the authenticator app and use a backup code if available.\n[DOC-A1] Forgotten password: If the password is forgotten and the recovery address is accessible, request a reset link. The latest link replaces all previous links."
+        }
+      ],
+      "reply": "The customer's account has been compromised due to a lost device connection. They should contact their network provider or authenticator app support for assistance with resetting the password.",
+      "origin": "live model",
+      "settings": {
+        "model": "Qwen/Qwen2.5-0.5B-Instruct",
+        "revision": null,
+        "transformers": "5.24.0",
+        "torch": "2.14.1+cpu",
+        "device": "cpu",
+        "dtype": "torch.float32",
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "k": 3,
+      "instruction": "Answer the customer in at most two sentences. Use only the ticket and the supplied policies. Cite a policy ID in square brackets for each policy-based claim. If a required fact is missing, ask for it. If no supplied policy applies, say what source is needed.",
+      "arm": "FROZEN",
+      "audit_key": "6ce67fe0a6eccdf4",
+      "judgement": [
+        0,
+        0,
+        "H02, k = 3 : DOC-A2 est fourni mais ignoré ; invente un compte « compromised » et propose de réinitialiser un mot de passe qui fonctionne."
+      ]
+    }
+  ]
+}

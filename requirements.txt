@@ -1,0 +1,6 @@
+pandas>=2.0
+scikit-learn>=1.3
+jupyter
+# mode direct (génération avec Qwen) :
+# torch
+# transformers>=4.45
